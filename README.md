@@ -1,50 +1,144 @@
-# Welcome to your Expo app 👋
+# Academic Partner
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## Overview
 
-## Get started
+Academic Partner is a student-focused Web & Mobile academic management platform designed to organize, manage, search, and access essential academic information and course records.
 
-1. Install dependencies
+## Features
 
-   ```bash
-   npm install
-   ```
+- Student authentication (Email & Password with Session Persistence)
+- Academic dashboard (Real-time stat cards, GPA summary, syllabus progress)
+- Subject management (Course codes, credits, semester, faculty, progress tracking, CRUD modals)
+- Course management (Catalog browsing, enrollment status, schedule filters)
+- Academic records (Internal marks, evaluation status, attendance %, grades, desktop table & mobile cards)
+- Search (Instantaneous multi-entity search across subjects, courses, codes, and faculty)
+- Filtering (Filter by semester, department, and course status)
+- Student profile (Academic standing, student ID, department details, editable profile modal)
+- Cloud database integration (Firebase Firestore cloud sync with offline `AsyncStorage` fallback)
+- Responsive Web & Mobile interface (Desktop navigation sidebar + Mobile bottom navigation bar)
 
-2. Start the app
+## Tech Stack
 
-   ```bash
-   npx expo start
-   ```
+- **Framework**: React Native (v0.81.5) with Expo (v54.0.33)
+- **Web Platform**: React Native Web (`react-native-web`)
+- **Language**: TypeScript (v5.9.2)
+- **Database & Auth**: Firebase JS SDK (v12.8.0)
+- **Navigation**: React Navigation (Native Stack & Bottom Tabs)
+- **Storage**: `@react-native-async-storage/async-storage`
 
-In the output, you'll find options to open the app in a
+## Project Structure
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+academic-partner/
+├── app/
+│   └── src/
+│       ├── components/
+│       │   ├── layout/
+│       │   │   └── ResponsiveLayout.tsx
+│       │   └── ui/
+│       │       ├── Badge.tsx
+│       │       ├── Button.tsx
+│       │       ├── Card.tsx
+│       │       ├── DatePickerWeb.tsx
+│       │       ├── Input.tsx
+│       │       ├── Modal.tsx
+│       │       └── SearchBar.tsx
+│       ├── screens/
+│       │   ├── AcademicRecordsScreen.tsx
+│       │   ├── CoursesScreen.tsx
+│       │   ├── ProfileScreen.tsx
+│       │   ├── SearchScreen.tsx
+│       │   ├── SettingsScreen.tsx
+│       │   └── SubjectsScreen.tsx
+│       ├── services/
+│       │   └── academicService.ts
+│       ├── theme/
+│       │   └── colors.ts
+│       ├── DailySchedule.tsx
+│       ├── Dashboard.tsx
+│       ├── Login.tsx
+│       ├── Notes.tsx
+│       ├── Register.tsx
+│       └── Timetable.tsx
+├── assets/
+├── .env.example
+├── .gitignore
+├── firebaseLogin.ts
+├── App.tsx
+├── app.json
+├── package.json
+└── README.md
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Installation
 
-## Learn more
+```bash
+git clone <repository-url>
+cd academic-partner
+npm install
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+## Environment Variables
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+To configure Firebase credentials, create a `.env` file in the root directory by copying `.env.example`:
 
-## Join the community
+```bash
+cp .env.example .env
+```
 
-Join our community of developers creating universal apps.
+Define the required Firebase environment variables in `.env`:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```env
+EXPO_PUBLIC_FIREBASE_API_KEY=your_api_key
+EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN=your_auth_domain
+EXPO_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
+EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET=your_storage_bucket
+EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_messaging_sender_id
+EXPO_PUBLIC_FIREBASE_APP_ID=your_app_id
+```
+
+## Running the Project
+
+Run the web version:
+```bash
+npm run web
+```
+
+Run on Android:
+```bash
+npm run android
+```
+
+Run on iOS:
+```bash
+npm run ios
+```
+
+Start Metro bundler:
+```bash
+npx expo start
+```
+
+## Screenshots
+
+### Dashboard
+Add a screenshot here later.
+
+### Academic Records
+Add a screenshot here later.
+
+### Mobile Application
+Add a screenshot here later.
+
+## Future Improvements
+
+- Automated PDF export for academic transcripts and gradebooks.
+- Push notifications for upcoming assignment deadlines and lecture schedules.
+- Multi-language localization support.
+
+## Author
+
+Name: YOUR NAME  
+GitHub: YOUR_GITHUB  
+LinkedIn: YOUR_LINKEDIN  
+Email: YOUR_EMAIL

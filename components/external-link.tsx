@@ -1,25 +1,36 @@
-import { Href, Link } from 'expo-router';
-import { openBrowserAsync, WebBrowserPresentationStyle } from 'expo-web-browser';
-import { type ComponentProps } from 'react';
+import React from 'react';
+import { Pressable, Text, StyleSheet, Linking, Platform } from 'react-native';
+import * as WebBrowser from 'expo-web-browser';
 
-type Props = Omit<ComponentProps<typeof Link>, 'href'> & { href: Href & string };
+type Props = {
+  href: string;
+  children: React.ReactNode;
+  style?: any;
+};
 
-export function ExternalLink({ href, ...rest }: Props) {
+export function ExternalLink({ href, children, style }: Props) {
+  const handlePress = async () => {
+    if (Platform.OS !== 'web') {
+      await WebBrowser.openBrowserAsync(href);
+    } else {
+      Linking.openURL(href);
+    }
+  };
+
   return (
-    <Link
-      target="_blank"
-      {...rest}
-      href={href}
-      onPress={async (event) => {
-        if (process.env.EXPO_OS !== 'web') {
-          // Prevent the default behavior of linking to the default browser on native.
-          event.preventDefault();
-          // Open the link in an in-app browser.
-          await openBrowserAsync(href, {
-            presentationStyle: WebBrowserPresentationStyle.AUTOMATIC,
-          });
-        }
-      }}
-    />
+    <Pressable onPress={handlePress} style={style}>
+      {typeof children === 'string' ? (
+        <Text style={styles.link}>{children}</Text>
+      ) : (
+        children
+      )}
+    </Pressable>
   );
 }
+
+const styles = StyleSheet.create({
+  link: {
+    color: '#2563eb',
+    textDecorationLine: 'underline',
+  },
+});
